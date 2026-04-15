@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,700;1,700&family=Courier+Prime:wght@400;700&display=swap');
+
+.ud-section {
+  position: relative;
+  min-height: 100vh;
+  background: #030008;
+  padding: 100px 60px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.ud-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ud-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, #030008 80%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ud-header {
+  position: relative;
+  z-index: 2;
+}
+
+.ud-title {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(52px, 8vw, 110px);
+  line-height: 0.9;
+  margin: 12px 0 20px;
+  gap: 0px;
+}
+
+.ud-title-flipped {
+  display: inline-block;
+  transform: scaleY(-1);
+  color: #7a00cc;
+  text-shadow: 0 0 30px rgba(120, 0, 204, 0.5), 0 0 80px rgba(120, 0, 204, 0.2);
+  filter: blur(0.4px);
+  opacity: 0.85;
+}
+
+.ud-title-normal {
+  color: #f0e6d3;
+  text-shadow: 0 0 20px rgba(120, 0, 204, 0.3);
+}
+
+.ud-subtitle {
+  font-family: 'Courier Prime', monospace;
+  font-size: 15px;
+  color: #4a3060;
+  max-width: 420px;
+  line-height: 1.7;
+}
+
+.ud-facts {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.ud-fact {
+  display: flex;
+  gap: 24px;
+  padding: 36px 32px;
+  background: rgba(10, 0, 20, 0.8);
+  border: 1px solid rgba(120, 0, 204, 0.12);
+  transition: border-color 0.4s ease, background 0.4s ease;
+}
+
+.ud-fact:hover {
+  border-color: rgba(120, 0, 204, 0.35);
+  background: rgba(15, 0, 30, 0.9);
+}
+
+.fact-id {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #3a1a5a;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+
+.fact-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fact-label {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 20px;
+  color: #c084fc;
+  font-weight: 700;
+}
+
+.fact-body {
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #4a3a5a;
+}
+
+.ud-quote {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.quote-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(120, 0, 204, 0.3), transparent);
+}
+
+.quote-text {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: #3a1a5a;
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 800px) {
+  .ud-section {
+    padding: 80px 24px;
+  }
+  .ud-facts {
+    grid-template-columns: 1fr;
+  }
+  .ud-quote {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .quote-text {
+    white-space: normal;
+    text-align: center;
+  }
+}

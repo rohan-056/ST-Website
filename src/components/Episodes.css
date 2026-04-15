@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Courier+Prime:wght@400;700&display=swap');
+
+.episodes-section {
+  position: relative;
+  min-height: 100vh;
+  background: #050505;
+  padding: 100px 60px;
+  overflow: hidden;
+}
+
+.ep-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.01) 2px,
+    rgba(255, 255, 255, 0.01) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ep-header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 48px;
+}
+
+.ep-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(52px, 7vw, 96px);
+  color: #f0e6d3;
+  line-height: 0.95;
+  margin: 10px 0 16px;
+}
+
+.ep-subtitle {
+  font-family: 'Courier Prime', monospace;
+  font-size: 15px;
+  color: #555;
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.season-tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 4px;
+  margin-bottom: 32px;
+}
+
+.season-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 28px;
+  background: transparent;
+  border: 1px solid #1c1c1c;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.season-tab:hover {
+  border-color: #333;
+  background: #111;
+}
+
+.season-tab.active {
+  border-color: #b30000;
+  background: rgba(179, 0, 0, 0.08);
+}
+
+.tab-season {
+  font-family: 'Courier Prime', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: #f0e6d3;
+  letter-spacing: 2px;
+}
+
+.season-tab.active .tab-season {
+  color: #ff4d4d;
+}
+
+.tab-year {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: #444;
+  letter-spacing: 1px;
+}
+
+.season-tab.active .tab-year {
+  color: #b30000;
+}
+
+.season-info {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 24px;
+}
+
+.season-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 22px;
+  color: #555;
+  font-style: italic;
+}
+
+.ep-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #1a1a1a;
+}
+
+.ep-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 60px 40px;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid #111;
+  cursor: default;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.ep-row.hovered {
+  padding-left: 16px;
+  border-bottom-color: #1e1e1e;
+}
+
+.ep-code {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #b30000;
+  white-space: nowrap;
+}
+
+.ep-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ep-name {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 18px;
+  color: #f0e6d3;
+  transition: color 0.3s ease;
+}
+
+.ep-row.hovered .ep-name {
+  color: #ff4d4d;
+}
+
+.ep-synopsis {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  color: #3a3a3a;
+  line-height: 1.5;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, color 0.3s ease;
+}
+
+.ep-row.hovered .ep-synopsis {
+  max-height: 80px;
+  color: #555;
+}
+
+.ep-runtime {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  color: #333;
+  text-align: right;
+}
+
+.ep-arrow {
+  font-size: 18px;
+  color: #1e1e1e;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.ep-row.hovered .ep-arrow {
+  color: #b30000;
+  transform: translateX(4px);
+}
+
+@media (max-width: 700px) {
+  .episodes-section {
+    padding: 80px 24px;
+  }
+  .ep-row {
+    grid-template-columns: 60px 1fr 50px;
+  }
+  .ep-arrow {
+    display: none;
+  }
+}
